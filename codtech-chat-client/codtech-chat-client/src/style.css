@@ -1,0 +1,123 @@
+:root {
+  --bg: #f6f8fb;
+  --card: #ffffff;
+  --accent: #4f46e5;
+  --muted: #6b7280;
+}
+
+* { box-sizing: border-box; }
+body, html, #root {
+  height: 100%;
+  margin: 0;
+  font-family: Inter, system-ui, Arial;
+  background: var(--bg);
+}
+
+.chat-app {
+  max-width: 900px;
+  margin: 24px auto;
+  display: flex;
+  flex-direction: column;
+  height: calc(100vh - 48px);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 6px 26px rgba(15,23,42,0.08);
+  background: linear-gradient(180deg, #ffffff, #fbfdff);
+}
+
+.chat-header {
+  padding: 12px 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(255,255,255,0.9);
+  border-bottom: 1px solid #eee;
+}
+.chat-header h1 {
+  margin: 0;
+  font-size: 18px;
+}
+.chat-header .name {
+  display:flex;
+  gap:8px;
+  align-items:center;
+}
+.chat-header input {
+  padding:6px 8px;
+  border:1px solid #ddd;
+  border-radius:6px;
+}
+
+.chat-window {
+  flex:1;
+  padding: 16px;
+  overflow-y: auto;
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+  background: linear-gradient(180deg, #fbfdff, #f5f7fb);
+}
+
+.message {
+  max-width: 78%;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--card);
+  box-shadow: 0 1px 2px rgba(16,24,40,0.04);
+  align-self: flex-start;
+  border: 1px solid #f0f3ff;
+}
+.meta {
+  display:flex;
+  gap:8px;
+  align-items:center;
+  margin-bottom:6px;
+}
+.meta .time {
+  font-size:12px;
+  color:var(--muted);
+}
+.text {
+  white-space:pre-wrap;
+  word-break:break-word;
+}
+
+.composer {
+  padding: 12px;
+  display:flex;
+  gap: 12px;
+  align-items: center;
+  border-top: 1px solid #eee;
+  background: rgba(255,255,255,0.95);
+}
+.composer textarea {
+  flex:1;
+  min-height: 48px;
+  max-height: 120px;
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid #e6e6ef;
+  resize: vertical;
+  font-size: 14px;
+}
+.controls button {
+  background: var(--accent);
+  color: white;
+  border: none;
+  padding: 10px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.controls button:active {
+  transform: translateY(1px);
+}
+
+@media (max-width: 640px) {
+  .chat-app {
+    margin: 8px;
+    height: calc(100vh - 16px);
+  }
+  .message {
+    max-width: 100%;
+  }
+}
